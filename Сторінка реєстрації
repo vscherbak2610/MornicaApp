@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Створення Профілю Mornica</title>
+    <!-- Підключення Tailwind CSS для стилізації -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Використовуємо шрифт Inter для сучасного вигляду */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Темний фон */
+        }
+        /* Анімація для кнопки */
+        .btn-next:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="flex items-start justify-center min-h-screen p-4 pt-16 sm:pt-24 md:pt-32">
+
+    <!-- Контейнер мобільного екрана, імітуючий ваш дизайн -->
+    <div class="w-full max-w-sm flex flex-col items-center text-center">
+
+        <!-- Заголовок програми -->
+        <h1 class="text-3xl font-light text-white mb-12">Mornica</h1>
+
+        <!-- Блок форми -->
+        <div class="w-full space-y-8">
+            <h2 class="text-lg font-semibold text-gray-300 tracking-wider">LET'S CREATE YOUR PROFILE</h2>
+            <p class="text-gray-400 text-sm mb-8 px-4">
+                Choose your username for your new account.
+                You can change it at any time later.
+            </p>
+
+            <!-- Форма для імені користувача -->
+            <form id="usernameForm" class="w-full px-4">
+
+                <!-- Поле Ім'я Користувача -->
+                <div class="mb-6">
+                    <input type="text" id="username" name="username" required placeholder="Your username"
+                           class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-xl text-white placeholder-gray-400 text-center focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                </div>
+
+                <!-- Кнопка Далі -->
+                <button type="submit"
+                        class="btn-next w-full flex justify-center py-3 px-4 rounded-xl shadow-lg text-lg font-semibold text-white bg-gray-600 hover:bg-gray-700 transition duration-200 mt-10">
+                    Next
+                </button>
+            </form>
+        </div>
+
+        <!-- Повідомлення про Результат -->
+        <div id="messageBox" class="mt-6 p-3 rounded-lg text-center hidden w-full px-4" role="alert"></div>
+
+    </div>
+
+    <script>
+        // Функція для відображення повідомлень користувачу
+        function showMessage(text, type) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = text;
+            messageBox.classList.remove('hidden', 'bg-red-900/50', 'bg-green-900/50', 'text-red-400', 'text-green-400');
+
+            if (type === 'error') {
+                messageBox.classList.add('bg-red-900/50', 'text-red-400');
+            } else if (type === 'success') {
+                messageBox.classList.add('bg-green-900/50', 'text-green-400');
+            }
+        }
+
+        // Обробник надсилання форми
+        document.getElementById('usernameForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Запобігаємо стандартному надсиланню форми
+
+            const username = document.getElementById('username').value.trim();
+
+            if (username.length < 3) {
+                showMessage('Ім\'я користувача має містити щонайменше 3 символи.', 'error');
+                return;
+            }
+
+            // Імітація перевірки доступності імені користувача на бекенді
+            const formData = { username: username };
+            
+            // Тут буде AJAX-запит до вашого бекенду для перевірки/збереження
+            console.log('Дані готові для перевірки:', formData);
+
+            // Імітація успіху
+            setTimeout(() => {
+                showMessage(`✅ Ім'я користувача '${username}' доступне! Перехід до наступного кроку...`, 'success');
+                // У реальному житті: window.location.href = '/onboarding/step2';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
